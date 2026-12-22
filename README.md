@@ -13,17 +13,17 @@ Files added
 - package.json
 - tsconfig.json
 
-Quick setup
+## Component setup
 
-1. Install dependencies:
+This repository contains a reusable React scene component, not a complete
+standalone game: it has no application entry point (`index.html` or
+`src/main.tsx`). Install its dependencies from the repository root:
 
-   npm install
+```sh
+npm install
+```
 
-2. Start dev server:
-
-   npm run dev
-
-3. Import and use the component in your app (e.g., in `src/main.tsx`):
+Import the scene into a React + Vite host project's entry point:
 
 ```tsx
 import React from 'react'
@@ -33,7 +33,14 @@ import GrittyStreetsScene from './components/GrittyStreetsScene'
 createRoot(document.getElementById('root')!).render(<GrittyStreetsScene />)
 ```
 
-Notes
+Run and build the host project from that project's root:
+
+```sh
+npm run dev
+npm run build
+```
+
+## Notes
 
 - SVGs are imported as strings (default Vite behavior). The canvas code creates Image objects from the SVG URLs.
-- If your project already has a package.json/tsconfig, merge the scripts and configs as needed.
+- If your host project already has a `package.json` or `tsconfig.json`, merge the relevant dependencies and settings as needed.
